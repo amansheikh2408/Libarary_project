@@ -1,0 +1,40 @@
+<div class="browse-container">
+  <header class="browse-header">
+    <h1>Browse Available Books</h1>
+  </header>
+
+  <div *ngIf="loading" class="loading">
+    <p>Loading books...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div class="books-grid" *ngIf="!loading && !errorMessage">
+    <div *ngIf="books.length === 0" class="no-books">
+      <p>No books available at the moment.</p>
+    </div>
+
+    <div class="book-card" *ngFor="let book of books">
+      <div class="book-info">
+        <h2 class="book-title">{{ book.bookName }}</h2>
+        <p class="book-author">By: {{ book.author }}</p>
+        <div class="book-availability">
+          <p class="copies-info">Available Copies: {{ book.availbleCopies }} / {{ book.totalCopies }}</p>
+          <span class="status-badge" [class.available]="book.availbleCopies > 0" [class.borrowed]="book.availbleCopies === 0">
+            {{ book.availbleCopies > 0 ? 'Available' : 'All Copies Borrowed' }}
+          </span>
+        </div>
+        <button class="borrow-btn" 
+                [disabled]="book.availbleCopies === 0 || borrowingInProgress"
+                (click)="borrowBook(book)">
+          <span *ngIf="!borrowingInProgress">
+            {{ book.availbleCopies > 0 ? 'Borrow Book' : 'Not Available' }}
+          </span>
+          <span *ngIf="borrowingInProgress">Processing...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

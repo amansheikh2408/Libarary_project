@@ -1,0 +1,60 @@
+<div class="signup-container">
+	<div class="signup-card">
+		<h2>Create an account</h2>
+			<form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+				<div class="form-group">
+					<label for="name">Full Name</label>
+					<input id="name" type="text" formControlName="name" class="form-control" placeholder="Enter your full name" />
+					<div class="error-message" *ngIf="signupForm.get('name')?.touched && signupForm.get('name')?.errors">
+						<span *ngIf="signupForm.get('name')?.errors?.['required']">Name is required</span>
+					</div>
+				</div>
+
+				<div class="form-group">
+					<label for="email">Email</label>
+					<input id="email" type="email" formControlName="email" class="form-control" placeholder="Enter your email" />
+					<div class="error-message" *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.errors">
+						<span *ngIf="signupForm.get('email')?.errors?.['required']">Email is required</span>
+						<span *ngIf="signupForm.get('email')?.errors?.['email']">Enter a valid email</span>
+					</div>
+				</div>
+
+			<div class="form-group">
+				<label for="password">Password</label>
+				<div class="password-input-container">
+					<input [type]="hidePassword ? 'password' : 'text'" id="password" formControlName="password" class="form-control" placeholder="Enter password" />
+					<button type="button" class="toggle-password" (click)="togglePassword()">{{ hidePassword ? 'Show' : 'Hide' }}</button>
+				</div>
+				<div class="error-message" *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.errors">
+					<span *ngIf="signupForm.get('password')?.errors?.['required']">Password is required</span>
+					<span *ngIf="signupForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters</span>
+				</div>
+			</div>
+
+					<div class="form-group">
+						<label for="confirmPassword">Confirm Password</label>
+						<div class="password-input-container">
+							<input [type]="hideConfirm ? 'password' : 'text'" id="confirmPassword" formControlName="confirmPassword" class="form-control" placeholder="Confirm password" />
+							<button type="button" class="toggle-password" (click)="toggleConfirm()">{{ hideConfirm ? 'Show' : 'Hide' }}</button>
+						</div>
+						<div class="error-message" *ngIf="signupForm.errors?.['passwordsMismatch'] && signupForm.get('confirmPassword')?.touched">
+							<span>Passwords do not match</span>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label for="role">Role</label>
+						<select id="role" formControlName="role" class="form-control">
+							<option value="User">User</option>
+							<option value="Admin">Admin</option>
+						</select>
+					</div>
+
+			<div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+			<button type="submit" class="signup-button" [disabled]="!signupForm.valid">Sign up</button>
+
+			<div class="login-link">Already have an account? <a routerLink="/login">Login</a></div>
+		</form>
+	</div>
+</div>
